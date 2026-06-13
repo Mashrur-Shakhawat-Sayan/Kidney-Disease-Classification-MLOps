@@ -11,7 +11,7 @@ class Evaluation:
     def __init__(self, config: EvaluationConfig):
         self.config = config
 
-    def valid_generator(self):
+    def create_valid_generator(self):
         datagenerator_kwargs = dict(
             rescale=1.0 / 255,
             validation_split=0.20
@@ -27,7 +27,7 @@ class Evaluation:
             **datagenerator_kwargs
         )
 
-        self.valid_generator = valid_datagenerator.flow_from_directory(
+        self.valid_data_generator = valid_datagenerator.flow_from_directory(
             directory=self.config.training_data,
             subset="validation",
             shuffle=False,
@@ -41,9 +41,9 @@ class Evaluation:
     def evaluation(self):
         self.model = self.load_model(self.config.path_of_model)
 
-        self.valid_generator()
+        self.create_valid_generator()
 
-        self.score = self.model.evaluate(self.valid_generator)
+        self.score = self.model.evaluate(self.valid_data_generator)
 
         scores = {
             "loss": self.score[0],
@@ -56,15 +56,17 @@ class Evaluation:
         )
 
     def log_into_mlflow(self):
+        mlflow.set_tracking_uri("sqlite:///mlflow.db")
         mlflow.set_experiment("Kidney-Disease-Classification")
 
         with mlflow.start_run():
             mlflow.log_params(self.config.all_params)
+
             mlflow.log_metric("loss", self.score[0])
             mlflow.log_metric("accuracy", self.score[1])
 
             mlflow.keras.log_model(
                 self.model,
-                "model",
+                artifact_path="model",
                 registered_model_name="VGG16KidneyModel"
             )
