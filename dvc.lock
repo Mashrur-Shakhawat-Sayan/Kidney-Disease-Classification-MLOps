@@ -30,8 +30,8 @@ stages:
       size: 788
     - path: params.yaml
       hash: md5
-      md5: bd8d5c0bae5a16ae9db03efe1e5dc27d
-      size: 144
+      md5: a0cc1320ab26e13853ac506ab605a463
+      size: 147
     - path: src/kidneyClassifier/config/configuration.py
       hash: md5
       md5: ce7b7dd794559273bbb425079be3228d
@@ -48,7 +48,7 @@ stages:
         - 224
         - 3
         INCLUDE_TOP: false
-        LEARNING_RATE: 0.01
+        LEARNING_RATE: 0.0001
         WEIGHTS: imagenet
     outs:
     - path: artifacts/prepare_base_model/base_model.h5
@@ -57,7 +57,7 @@ stages:
       size: 58920408
     - path: artifacts/prepare_base_model/base_model_updated.h5
       hash: md5
-      md5: 79d97af74782f1211f90febcf57460dc
+      md5: d6f80c4d0f274c13a49beb2b4afbbdff
       size: 59132960
   training:
     cmd: python src/kidneyClassifier/pipeline/stage_03_model_training.py
@@ -69,7 +69,7 @@ stages:
       nfiles: 465
     - path: artifacts/prepare_base_model/base_model_updated.h5
       hash: md5
-      md5: 79d97af74782f1211f90febcf57460dc
+      md5: d6f80c4d0f274c13a49beb2b4afbbdff
       size: 59132960
     - path: config/config.yaml
       hash: md5
@@ -77,8 +77,8 @@ stages:
       size: 788
     - path: params.yaml
       hash: md5
-      md5: bd8d5c0bae5a16ae9db03efe1e5dc27d
-      size: 144
+      md5: a0cc1320ab26e13853ac506ab605a463
+      size: 147
     - path: src/kidneyClassifier/config/configuration.py
       hash: md5
       md5: ce7b7dd794559273bbb425079be3228d
@@ -89,9 +89,9 @@ stages:
       size: 877
     params:
       params.yaml:
-        AUGMENTATION: true
-        BATCH_SIZE: 16
-        EPOCHS: 8
+        AUGMENTATION: false
+        BATCH_SIZE: 8
+        EPOCHS: 10
         IMAGE_SIZE:
         - 224
         - 224
@@ -99,7 +99,7 @@ stages:
     outs:
     - path: artifacts/training/model.h5
       hash: md5
-      md5: c597991d98221e71d1bc48fa0e9e7027
+      md5: cb85d9cfd40d0e972975bd999e120728
       size: 59135136
   evaluation:
     cmd: python src/kidneyClassifier/pipeline/stage_04_model_evaluation.py
@@ -111,7 +111,7 @@ stages:
       nfiles: 465
     - path: artifacts/training/model.h5
       hash: md5
-      md5: c597991d98221e71d1bc48fa0e9e7027
+      md5: cb85d9cfd40d0e972975bd999e120728
       size: 59135136
     - path: config/config.yaml
       hash: md5
@@ -119,8 +119,8 @@ stages:
       size: 788
     - path: params.yaml
       hash: md5
-      md5: bd8d5c0bae5a16ae9db03efe1e5dc27d
-      size: 144
+      md5: a0cc1320ab26e13853ac506ab605a463
+      size: 147
     - path: src/kidneyClassifier/config/configuration.py
       hash: md5
       md5: ce7b7dd794559273bbb425079be3228d
@@ -132,5 +132,5 @@ stages:
     outs:
     - path: scores.json
       hash: md5
-      md5: 64b6d25825fd01d1438e60df43285f83
+      md5: 6f450ee51c598c9ebabc9c6022f1dd6f
       size: 73

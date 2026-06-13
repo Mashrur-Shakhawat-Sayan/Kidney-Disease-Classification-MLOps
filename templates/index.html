@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kidney Disease Classification</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            margin-top:50px;
+            background-color:#f5f5f5;
+        }
+
+        .container{
+            width:60%;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#333;
+            margin-bottom:20px;
+        }
+
+        input[type=file]{
+            margin:20px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        img{
+            margin-top:20px;
+            width:300px;
+            border-radius:10px;
+            border:1px solid #ddd;
+        }
+
+        .prediction{
+            margin-top:20px;
+            font-size:28px;
+            font-weight:bold;
+            color:#28a745;
+        }
+
+        .confidence{
+            margin-top:10px;
+            font-size:22px;
+            color:#555;
+        }
+
+        .tumor{
+            color:#dc3545;
+        }
+
+        .normal{
+            color:#28a745;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kidney Disease Classification using Deep Learning</h1>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+
+        <input type="file" name="file" required>
+
+        <br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+    {% if image_path %}
+        <img src="{{ image_path }}" alt="Uploaded Image">
+    {% endif %}
+
+    {% if prediction %}
+
+        <div class="prediction {% if prediction == 'Tumor' %}tumor{% else %}normal{% endif %}">
+            Prediction: {{ prediction }}
+        </div>
+
+    {% endif %}
+
+    {% if confidence %}
+
+        <div class="confidence">
+            Confidence: {{ confidence }}%
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

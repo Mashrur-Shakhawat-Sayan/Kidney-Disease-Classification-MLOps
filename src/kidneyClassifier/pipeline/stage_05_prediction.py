@@ -17,9 +17,19 @@ class PredictionPipeline:
         test_image = test_image / 255.0
 
         prediction = model.predict(test_image)
+
+        normal_prob = prediction[0][0]
+        tumor_prob = prediction[0][1]
+
         result = np.argmax(prediction, axis=1)[0]
 
         if result == 0:
-            return [{"image": "Normal"}]
+            return [{
+                "image": "Normal",
+                "confidence": round(float(normal_prob) * 100, 2)
+            }]
         else:
-            return [{"image": "Tumor"}]
+            return [{
+                "image": "Tumor",
+                "confidence": round(float(tumor_prob) * 100, 2)
+            }]
