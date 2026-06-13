@@ -1,0 +1,18 @@
+tensorflow==2.10.1
+pandas
+numpy==1.23.5
+matplotlib
+seaborn
+mlflow
+dvc
+notebook
+python-box
+pyYAML
+tqdm
+ensure
+joblib
+types-PyYAML
+Flask
+Flask-Cors
+gdown
+-e .
