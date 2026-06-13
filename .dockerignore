@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+.dvc/cache/
+mlruns/
+mlflow.db
+logs/
+static/uploads/
+test.zip
